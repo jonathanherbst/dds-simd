@@ -8,6 +8,7 @@ import (
 
 type dxt1 struct {
 	ColorDecoder
+	alpha bool
 }
 
 func (*dxt1) BlockSize() byte {
@@ -15,7 +16,7 @@ func (*dxt1) BlockSize() byte {
 }
 
 func (d *dxt1) DecodeBlock(buffer []byte) {
-	d.BlockColor(buffer[0:8:8])
+	d.BlockColor(buffer[0:8:8], d.alpha)
 }
 
 func (d *dxt1) Pixel(index byte) color.Color {

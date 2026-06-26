@@ -17,7 +17,7 @@ func (*dxt3) BlockSize() byte {
 
 func (d *dxt3) DecodeBlock(buffer []byte) {
 	d.alphaValues = buffer[0:8:8]
-	d.BlockColor(buffer[8:16:16])
+	d.BlockColor(buffer[8:16:16], false)
 }
 
 func (d *dxt3) Pixel(index byte) color.Color {

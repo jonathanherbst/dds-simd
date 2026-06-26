@@ -19,7 +19,7 @@ func (*dxt5) BlockSize() byte {
 func (d *dxt5) DecodeBlock(buffer []byte) {
 	d.alphaValues = d.interpolateAlphaValues(buffer[0:2:2])
 	d.alphaIndices = buffer[2:8:8]
-	d.BlockColor(buffer[8:16:16])
+	d.BlockColor(buffer[8:16:16], false)
 }
 
 func (d *dxt5) Pixel(index byte) color.Color {

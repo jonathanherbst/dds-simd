@@ -1,9 +1,10 @@
 package internal
 
 import (
-	"github.com/stretchr/testify/assert"
 	"image/color"
 	"testing"
+
+	"github.com/stretchr/testify/assert"
 )
 
 func TestInterpolateColors(t *testing.T) {
@@ -36,7 +37,7 @@ func TestInterpolateColors(t *testing.T) {
 
 	for name, test := range tests {
 		t.Run(name, func(t *testing.T) {
-			colors := InterpolateColors(test.in1[:], test.in2[:])
+			colors := InterpolateColors(test.in1[:], test.in2[:], false)
 			assert.Equal(t, test.out[0], colors[0])
 			assert.Equal(t, test.out[1], colors[1])
 			assert.Equal(t, test.out[2], colors[2])

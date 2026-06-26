@@ -15,8 +15,8 @@ func (*ColorDecoder) New(bounds image.Rectangle) draw.Image {
 	return image.NewNRGBA(bounds)
 }
 
-func (cd *ColorDecoder) BlockColor(colorsBlock []byte) {
-	cd.colors = InterpolateColors(colorsBlock[0:2:2], colorsBlock[2:4:4])
+func (cd *ColorDecoder) BlockColor(colorsBlock []byte, alpha bool) {
+	cd.colors = InterpolateColors(colorsBlock[0:2:2], colorsBlock[2:4:4], alpha)
 	cd.indices = colorsBlock[4:8:8]
 }
 

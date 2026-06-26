@@ -8,11 +8,11 @@ import (
 // InterpolateColors interpolates two 565 color values to 4 color.NRGBA values.
 // Each color needs to be two bytes wide and formatted as 565 color. It will compare both values and decide
 // how the interpolation is handled.
-func InterpolateColors(v0, v1 []byte) (cv [4]color.NRGBA) {
+func InterpolateColors(v0, v1 []byte, alpha bool) (cv [4]color.NRGBA) {
 	cv[0] = c565toRGBA(v0)
 	cv[1] = c565toRGBA(v1)
 
-	if (uint16(v0[0]) | uint16(v0[1])<<8) <= (uint16(v1[0]) | uint16(v1[1])<<8) {
+	if alpha || (uint16(v0[0])|uint16(v0[1])<<8) <= (uint16(v1[0])|uint16(v1[1])<<8) {
 		cv[2] = interpolateColor(cv[0], cv[1], 1, 1)
 		cv[3] = color.NRGBA{} // A: 0; important and implicit
 	} else {
